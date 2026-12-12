@@ -1,0 +1,222 @@
+:root {
+  --blue: #176b9b;
+  --ink: #17364d;
+  --sky: #e8f6fc;
+  --line: #d4e9f3;
+}
+
+body {
+  color: var(--ink);
+}
+
+.site-nav,
+.site-footer {
+  background: var(--sky);
+}
+
+.brand,
+.brand-sub {
+  font-weight: 700;
+}
+
+.brand-mark {
+  display: none;
+}
+
+.brand-sub {
+  margin-left: 0.35rem;
+  font-size: 0.7rem;
+}
+
+.page-hero {
+  background: linear-gradient(125deg, #e5f5fb, #f5fbfe);
+  padding: 3rem 0;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-image {
+  width: 100%;
+  max-height: 290px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--blue);
+  --bs-btn-border-color: var(--blue);
+  --bs-btn-hover-bg: #10577e;
+  --bs-btn-hover-border-color: #10577e;
+}
+
+.text-link,
+.site-footer a {
+  color: var(--blue);
+}
+
+.section-pad,
+.site-footer {
+  padding: 2rem 0;
+}
+
+.form-layout,
+.track-layout {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.service-card,
+.form-panel,
+.form-aside,
+.track-tip,
+.forecast-day,
+.weather-current,
+.weather-error,
+.order-result,
+.success-card,
+.info-note,
+.lookup-error {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.form-aside,
+.track-tip,
+.weather-current,
+.order-result,
+.info-note {
+  background: var(--sky);
+}
+
+.service-card h2,
+.form-aside h2,
+.track-tip h2 {
+  font-size: 1.4rem;
+}
+
+.service-card-top,
+.aside-spark,
+.tip-icon,
+.note-icon {
+  display: none;
+}
+
+.price-row,
+.current-temp,
+.order-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.step-list small {
+  display: block;
+}
+
+.status-pill {
+  background: #fff0d7;
+  border-radius: 1rem;
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+}
+
+.status-in-progress {
+  background: #e9e1f5;
+}
+
+.status-ready-for-pickup {
+  background: #dcefe0;
+}
+
+.progress-labels,
+.order-result-meta,
+.admin-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.progress-track {
+  height: 0.5rem;
+  background: var(--line);
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  width: 15%;
+  background: var(--blue);
+}
+
+.progress-middle {
+  width: 58%;
+}
+
+.progress-end {
+  width: 100%;
+}
+
+.success-wrap {
+  padding: 3rem 1rem;
+}
+
+.success-card {
+  max-width: 34rem;
+  margin: auto;
+  text-align: center;
+}
+
+.narrow-wrap {
+  max-width: 36rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.status-form {
+  display: flex;
+  gap: 0.5rem;
+  min-width: 12rem;
+}
+
+.forecast-heading {
+  margin: 2rem 0 1rem;
+}
+
+.weather-sun,
+.forecast-icon {
+  font-size: 2rem;
+}
+
+@media (max-width: 767px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    max-height: 220px;
+  }
+
+  .form-layout,
+  .track-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-summary {
+    flex-wrap: wrap;
+  }
+}
