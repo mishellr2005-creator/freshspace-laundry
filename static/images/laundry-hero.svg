@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="title desc">
+  <title id="title">FreshSpace Laundry</title>
+  <desc id="desc">A washer and neatly folded towels in blue and light blue.</desc>
+  <rect width="560" height="360" rx="30" fill="#d9f0fa"/>
+  <circle cx="440" cy="72" r="44" fill="#b9e3f4"/>
+  <path d="M0 286c86-36 135-6 212-19 89-15 196-40 348 12v81H0z" fill="#b7deed"/>
+  <rect x="94" y="83" width="250" height="226" rx="25" fill="#fff" stroke="#81bdd8" stroke-width="7"/>
+  <rect x="94" y="83" width="250" height="48" rx="22" fill="#4b9bc1"/>
+  <circle cx="300" cy="107" r="7" fill="#e8f7fc"/>
+  <rect x="119" y="99" width="92" height="12" rx="6" fill="#d2eff9"/>
+  <circle cx="219" cy="216" r="78" fill="#d8f0f9" stroke="#8ac4dc" stroke-width="10"/>
+  <circle cx="219" cy="216" r="59" fill="#b8e0f0"/>
+  <path d="M163 235c29-43 69-46 111-13-19 39-76 51-111 13" fill="#fff"/>
+  <path d="M180 199c18-26 43-31 69-10-9 17-29 30-69 10" fill="#77b8d5"/>
+  <rect x="375" y="211" width="112" height="31" rx="8" fill="#fff"/>
+  <rect x="388" y="178" width="112" height="31" rx="8" fill="#edf9fd"/>
+  <rect x="401" y="145" width="99" height="31" rx="8" fill="#fff"/>
+  <path d="M388 242h99v13h-99z" fill="#4b9bc1" opacity=".35"/>
+</svg>
