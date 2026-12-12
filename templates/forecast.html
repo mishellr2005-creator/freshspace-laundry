@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="page-hero weather-page-hero">
+    <div class="container">
+      <div class="eyebrow">
+        PLAN AHEAD FOR LAUNDRY DAY
+      </div>
+      <h1>
+        East Haven,
+        <span>
+          outside.
+        </span>
+      </h1>
+      <p>
+        A live forecast for the shop's fixed location, powered by Open-Meteo.
+      </p>
+    </div>
+  </section>
+  <section class="section-pad pt-4">
+    <div class="container">
+      {% if error %}
+        <div class="weather-error">
+          <div class="tip-icon">
+            ☁
+          </div>
+          <div>
+            <b>
+              Forecast not available right now
+            </b>
+            <p class="mb-0">
+              {{ error }}
+            </p>
+            <a href="{{ url_for('forecast') }}" class="text-link mt-3 d-inline-flex">
+              Try again
+              <span>
+                ↻
+              </span>
+            </a>
+          </div>
+        </div>
+      {% endif %}
+      {% if weather %}
+        <div class="weather-current">
+          <div>
+            <div class="eyebrow">
+              RIGHT NOW · EAST HAVEN, CT
+            </div>
+            <div class="current-temp">
+              {{ weather.temperature|round|int }}
+              <sup>
+                °F
+              </sup>
+            </div>
+            <h2>
+              {{ weather_label(weather.code) }}
+            </h2>
+            <p>
+              Precipitation now: {{ weather.precipitation }} mm
+            </p>
+            <small>
+              Updated {{ weather.updated }} local time
+            </small>
+          </div>
+          <div class="weather-sun">
+            {% if weather.code == 0 %}
+              ☀
+            {% elif weather.code in [61,63,65,80,81,82,95,96,99] %}
+              ☂
+            {% else %}
+              ☁
+            {% endif %}
+          </div>
+        </div>
+        <div class="forecast-heading">
+          <div>
+            <div class="eyebrow">
+              NEXT FIVE DAYS
+            </div>
+            <h2>
+              Pick a day that works.
+            </h2>
+          </div>
+          <a class="text-link" href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">
+            About the weather data
+            <span>
+              ↗
+            </span>
+          </a>
+        </div>
+        <div class="row g-3 forecast-row">
+          {% for day in weather.forecast %}
+            <div class="col-6 col-md">
+              <article class="forecast-day">
+                <small>
+                  {% if loop.first %}
+                    TODAY
+                  {% else %}
+                    {{ day.date }}
+                  {% endif %}
+                </small>
+                <div class="forecast-icon">
+                  {% if day.code == 0 %}
+                    ☀
+                  {% elif day.code in [61,63,65,80,81,82,95,96,99] %}
+                    ☂
+                  {% elif day.code in [71,73,75,77,85,86] %}
+                    ❄
+                  {% else %}
+                    ☁
+                  {% endif %}
+                </div>
+                <div class="forecast-range">
+                  <b>
+                    {{ day.high|round|int }}°
+                  </b>
+                  <span>
+                    {{ day.low|round|int }}°
+                  </span>
+                </div>
+                <div class="rain-chance">
+                  ☂ {{ day.rain if day.rain is not none else '—' }}% rain
+                </div>
+              </article>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="api-credit mt-4">
+          Weather forecast from
+          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+            Open-Meteo
+          </a>
+          . This page fetches current values each time it loads and does not store weather in the database.
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

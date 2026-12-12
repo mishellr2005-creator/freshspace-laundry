@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">
+        A QUICK CHECK-IN
+      </div>
+      <h1>
+        Track your
+        <span>
+          order.
+        </span>
+      </h1>
+      <p>
+        Enter your order number and the email used for the request.
+      </p>
+    </div>
+  </section>
+  <section class="section-pad pt-4">
+    <div class="container track-layout">
+      <div class="form-panel">
+        <form method="post" action="{{ url_for('track_order') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="order_number" class="form-label">
+            Order number
+          </label>
+          <input id="order_number" name="order_number" class="form-control mb-3" required autocomplete="off" placeholder="FS-YYMMDD-ABC123" value="{{ request.form.get('order_number', '') }}">
+          <label for="email" class="form-label">
+            Email address
+          </label>
+          <input id="email" name="email" type="email" class="form-control" required autocomplete="email" placeholder="you@example.com" value="{{ request.form.get('email', '') }}">
+          <button class="btn btn-primary rounded-pill px-4 mt-4" type="submit">
+            Find my order
+            <span>
+              ↗
+            </span>
+          </button>
+        </form>
+        {% if searched and not order %}
+          <div class="lookup-error mt-4" role="status">
+            <b>
+              We couldn't find that order.
+            </b>
+            <br>
+            Check that the order number and email match the details used for the request.
+          </div>
+        {% endif %}
+        {% if order %}
+          <div class="order-result mt-4" role="status">
+            <div class="d-flex justify-content-between align-items-start gap-3">
+              <div>
+                <small>
+                  ORDER {{ order.order_number }}
+                </small>
+                <h2>
+                  {{ order.service_name }}
+                </h2>
+              </div>
+              <span class="status-pill status-{{ order.status|lower|replace(' ', '-') }}">
+                {{ order.status }}
+              </span>
+            </div>
+            <div class="order-result-meta">
+              <span>
+                Drop-off date
+              </span>
+              <b>
+                {{ order.dropoff_date }}
+              </b>
+            </div>
+            <div class="status-progress">
+              <div class="progress-track">
+                <span class="progress-fill {% if order.status == 'In Progress' %}progress-middle{% elif order.status == 'Ready for Pickup' %}progress-end{% endif %}">
+                </span>
+              </div>
+              <div class="progress-labels">
+                <span>
+                  Pending
+                </span>
+                <span>
+                  In progress
+                </span>
+                <span>
+                  Ready
+                </span>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      <aside class="track-tip">
+        <div class="tip-icon">
+          ↗
+        </div>
+        <div class="eyebrow">
+          NEED A HAND?
+        </div>
+        <h2>
+          Small details matter.
+        </h2>
+        <p>
+          Order lookup requires both details to protect customer information. Try the exact email address used when placing the request.
+        </p>
+        <a href="{{ url_for('request_order') }}" class="text-link">
+          Need a new request?
+          <span>
+            ↗
+          </span>
+        </a>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">
+        WE'LL TAKE IT FROM HERE
+      </div>
+      <h1>
+        Request a
+        <span>
+          service.
+        </span>
+      </h1>
+      <p>
+        Tell us what you need and when you'd like to drop it off.
+      </p>
+    </div>
+  </section>
+  <section class="section-pad pt-4">
+    <div class="container form-layout">
+      <div class="form-panel">
+        <form method="post" action="{{ url_for('request_order') }}" class="needs-validation" novalidate>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="form-section-label">
+            <span>
+              01
+            </span>
+            YOUR DETAILS
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label">
+                Full name
+              </label>
+              <input id="name" name="name" class="form-control" maxlength="100" required autocomplete="name" value="{{ form.get('name', '') }}">
+              <div class="invalid-feedback">
+                Please enter your name.
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">
+                Email address
+              </label>
+              <input id="email" name="email" type="email" class="form-control" maxlength="254" required autocomplete="email" value="{{ form.get('email', '') }}">
+              <div class="invalid-feedback">
+                Enter a valid email so you can track the order.
+              </div>
+            </div>
+          </div>
+          <hr class="form-divider">
+          <div class="form-section-label">
+            <span>
+              02
+            </span>
+            YOUR LAUNDRY
+          </div>
+          <div class="row g-3">
+            <div class="col-md-7">
+              <label for="service_id" class="form-label">
+                Service
+              </label>
+              <select id="service_id" name="service_id" class="form-select" required>
+                <option value="">
+                  Choose a service
+                </option>
+                {% for service in services %}
+                  <option value="{{ service.id }}" {% if form.get('service_id', request.args.get('service_id', ''))|string == service.id|string %}selected{% endif %}>
+                    {{ service.name }} · ${{ "%.2f"|format(service.price) }} {{ service.unit }}
+                  </option>
+                {% endfor %}
+              </select>
+              <div class="invalid-feedback">
+                Choose one of the services.
+              </div>
+            </div>
+            <div class="col-md-5">
+              <label for="dropoff_date" class="form-label">
+                Preferred drop-off date
+              </label>
+              <input id="dropoff_date" name="dropoff_date" type="date" class="form-control" min="{{ today if today is defined else '' }}" required value="{{ form.get('dropoff_date', '') }}">
+              <div class="invalid-feedback">
+                Choose today or a future date.
+              </div>
+            </div>
+          </div>
+          <div class="form-check mt-4">
+            <input class="form-check-input" type="checkbox" id="confirm" required>
+            <label class="form-check-label" for="confirm">
+              I understand this is a service request; the shop will confirm details when I drop off my laundry.
+            </label>
+            <div class="invalid-feedback">
+              Please confirm before submitting.
+            </div>
+          </div>
+          <button class="btn btn-primary btn-lg rounded-pill px-4 mt-4" type="submit">
+            Send my request
+            <span>
+              ↗
+            </span>
+          </button>
+        </form>
+      </div>
+      <aside class="form-aside">
+        <div class="aside-spark">
+          ✳
+        </div>
+        <div class="eyebrow">
+          A SIMPLE THREE-STEP FLOW
+        </div>
+        <h2>
+          Your laundry is in good hands.
+        </h2>
+        <ol class="step-list">
+          <li>
+            <span>
+              1
+            </span>
+            <div>
+              <b>
+                Send your request
+              </b>
+              <small>
+                Choose your service and drop-off date.
+              </small>
+            </div>
+          </li>
+          <li>
+            <span>
+              2
+            </span>
+            <div>
+              <b>
+                Save your order number
+              </b>
+              <small>
+                We create a number you can use to check status.
+              </small>
+            </div>
+          </li>
+          <li>
+            <span>
+              3
+            </span>
+            <div>
+              <b>
+                Track the progress
+              </b>
+              <small>
+                Use your order number and email to look it up.
+              </small>
+            </div>
+          </li>
+        </ol>
+        <a href="{{ url_for('track_order') }}" class="text-link">
+          Already have an order? Track it
+          <span>
+            ↗
+          </span>
+        </a>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

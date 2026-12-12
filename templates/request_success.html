@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="success-wrap">
+    <div class="success-card">
+      <div class="success-check">
+        ✓
+      </div>
+      <div class="eyebrow">
+        REQUEST RECEIVED
+      </div>
+      <h1>
+        You're all set.
+      </h1>
+      <p>
+        Your demo order was saved. Keep this number handy so you can check your order status.
+      </p>
+      <div class="order-number-label">
+        YOUR ORDER NUMBER
+      </div>
+      <div class="order-number" id="new-order-number">
+        {{ order_number }}
+      </div>
+      <button class="btn btn-outline-dark rounded-pill px-4" id="copy-order" type="button">
+        Copy order number
+      </button>
+      <a class="btn btn-primary rounded-pill px-4 mt-3" href="{{ url_for('track_order') }}">
+        Track this order
+        <span>
+          ↗
+        </span>
+      </a>
+      <small class="d-block mt-3">
+        Use the same email address you entered when requesting service.
+      </small>
+    </div>
+  </section>
+{% endblock %}

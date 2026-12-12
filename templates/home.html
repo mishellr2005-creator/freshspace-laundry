@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container home-hero">
+    <div>
+      <p class="eyebrow">A FRESHER ROUTINE STARTS HERE</p>
+      <h1>FreshSpace Laundry</h1>
+      <p class="lead">A little more time for everything else.</p>
+      <p>Drop off your laundry and we will wash, dry, and fold it for you.</p>
+      <a class="btn btn-primary" href="{{ url_for('request_order') }}">Request wash &amp; fold</a>
+      <a class="btn btn-outline-dark" href="{{ url_for('services') }}">View services</a>
+    </div>
+    <img class="hero-image" src="{{ url_for('static', filename='images/laundry-hero.svg') }}" alt="Blue washing machine with neatly folded towels">
+  </div>
+</section>
+{% endblock %}

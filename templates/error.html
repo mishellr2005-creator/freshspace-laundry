@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="success-wrap">
+    <div class="success-card">
+      <div class="success-check error-check">
+        !
+      </div>
+      <div class="eyebrow">
+        FORM CHECK
+      </div>
+      <h1>
+        Please try again.
+      </h1>
+      <p>
+        {{ message }}
+      </p>
+      <a href="{{ url_for('home') }}" class="btn btn-primary rounded-pill px-4">
+        Return home
+      </a>
+    </div>
+  </section>
+{% endblock %}

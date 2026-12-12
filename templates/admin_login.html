@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">
+        STAFF ACCESS
+      </div>
+      <h1>
+        Admin
+        <span>
+          sign in.
+        </span>
+      </h1>
+      <p>
+        Update order progress in the protected demo view.
+      </p>
+    </div>
+  </section>
+  <section class="section-pad pt-4">
+    <div class="container narrow-wrap">
+      <div class="form-panel">
+        <form method="post" action="{{ url_for('admin_login') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="password" class="form-label">
+            Admin password
+          </label>
+          <input id="password" name="password" type="password" class="form-control" required autocomplete="current-password">
+          <button class="btn btn-primary rounded-pill px-4 mt-4" type="submit">
+            Sign in
+            <span>
+              ↗
+            </span>
+          </button>
+        </form>
+        <div class="admin-demo-note mt-4">
+          <b>
+            Local class demo:
+          </b>
+          use
+          <code>
+            freshspace-demo
+          </code>
+          unless you set
+          <code>
+            FRESHSPACE_ADMIN_PASSWORD
+          </code>
+          in your environment.
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="page-hero admin-page-hero">
+    <div class="container">
+      <div class="eyebrow">
+        FRESHSPACE STAFF
+      </div>
+      <h1>
+        Order
+        <span>
+          management.
+        </span>
+      </h1>
+      <p>
+        Review requests and keep customers up to date.
+      </p>
+    </div>
+  </section>
+  <section class="section-pad pt-4">
+    <div class="container">
+      <div class="admin-summary">
+        <div>
+          <span class="summary-icon">
+            ▤
+          </span>
+          <span>
+            <small>
+              ORDERS IN VIEW
+            </small>
+            <b>
+              {{ orders|length }}
+            </b>
+          </span>
+        </div>
+        <div class="admin-filter">
+          <label for="status-filter">
+            Filter by status
+          </label>
+          <select id="status-filter" class="form-select">
+            <option value="all">
+              All statuses
+            </option>
+            {% for status in statuses %}
+              <option value="{{ status }}">
+                {{ status }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table admin-table align-middle">
+          <thead>
+            <tr>
+              <th>
+                Order
+              </th>
+              <th>
+                Customer
+              </th>
+              <th>
+                Service
+              </th>
+              <th>
+                Drop-off
+              </th>
+              <th>
+                Status
+              </th>
+              <th>
+                Update status
+              </th>
+            </tr>
+          </thead>
+          <tbody id="orders-table-body">
+            {% for order in orders %}
+              <tr data-status="{{ order.status }}">
+                <td>
+                  <span class="table-order-number">
+                    {{ order.order_number }}
+                  </span>
+                  <small class="d-block text-muted">
+                    {{ order.created_at }}
+                  </small>
+                </td>
+                <td>
+                  <b>
+                    {{ order.customer_name }}
+                  </b>
+                  <small class="d-block text-muted">
+                    {{ order.email }}
+                  </small>
+                </td>
+                <td>
+                  {{ order.service_name }}
+                </td>
+                <td>
+                  {{ order.dropoff_date }}
+                </td>
+                <td>
+                  <span class="status-pill status-{{ order.status|lower|replace(' ', '-') }}">
+                    {{ order.status }}
+                  </span>
+                </td>
+                <td>
+                  <form method="post" action="{{ url_for('admin') }}" class="status-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="order_id" value="{{ order.id }}">
+                    <select name="status" class="form-select form-select-sm" aria-label="Update status for {{ order.order_number }}">
+                      {% for status in statuses %}
+                        <option value="{{ status }}" {% if status == order.status %}selected{% endif %}>
+                          {{ status }}
+                        </option>
+                      {% endfor %}
+                    </select>
+                    <button class="btn btn-dark btn-sm rounded-pill" type="submit">
+                      Save
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            {% else %}
+              <tr>
+                <td colspan="6" class="empty-orders">
+                  No orders yet. Requests will show here.
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div id="no-filter-results" class="empty-orders d-none">
+        No orders match this status filter.
+      </div>
+      <div class="admin-footnote">
+        This admin page is protected by a session sign-in. The order table is populated from a JOIN across
+        <code>
+          orders
+        </code>
+        ,
+        <code>
+          customers
+        </code>
+        , and
+        <code>
+          services
+        </code>
+        .
+      </div>
+    </div>
+  </section>
+{% endblock %}
